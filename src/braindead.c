@@ -153,6 +153,9 @@ static char *make_c_from_bf(const char *code,size_t len,const char *srcname){
     char *out = malloc(cap);
     if(!out) exit(1);
     out[0]=0;
+    char header[512];
+    snprintf(header, sizeof(header), "// Generated from: %s\n", srcname);
+    strcat(out, header);
     strcat(out,"#include <stdio.h>\n#include <stdlib.h>\nint main(){ unsigned char *t = calloc(30000,1); unsigned char *p = t; (void)t;\n");
     size_t i=0;
     while(i<len){
